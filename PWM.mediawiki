@@ -11,14 +11,15 @@ void setup()
 }
 
 void loop()
-{  
-   delay(3000); 
+{    
    forward();
    delay(3000);
-   motor_stop();
+   stop_B();
    delay(3000);
    backward();
    delay(3000);
+   stop_A();
+    delay(3000);
 }
 
 void forward()
@@ -37,10 +38,16 @@ void backward()
     analogWrite(MOTOR1_PWM_A,i);    
    } 
 } 
-void motor_stop()
+void stop_B()
 {
    digitalWrite(MOTOR1_PWM_A,LOW);
    analogWrite(MOTOR1_PWM_B,0); 
+}
+
+void stop_A()
+{
+    digitalWrite(MOTOR1_PWM_B,LOW);  
+    analogWrite(MOTOR1_PWM_A,0); 
 }
 
 
