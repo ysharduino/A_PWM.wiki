@@ -1,0 +1,48 @@
+/*****************************
+  PWM
+ ****************************/
+int MOTOR1_PWM_A = 10;
+int MOTOR1_PWM_B = 11;
+
+void setup()
+{ 
+  pinMode(MOTOR1_PWM_A,OUTPUT);  
+  pinMode(MOTOR1_PWM_B,OUTPUT);  
+}
+
+void loop()
+{  
+   delay(3000); 
+   forward();
+   delay(3000);
+   motor_stop();
+   delay(3000);
+   backward();
+   delay(3000);
+}
+
+void forward()
+{
+   for(int i=0;i<=2000;i++)
+  {
+    digitalWrite(MOTOR1_PWM_A,LOW);
+    analogWrite(MOTOR1_PWM_B,i);  
+   } 
+}
+void backward()
+{
+   for(int i=0;i<=2000;i++)
+  {
+    digitalWrite(MOTOR1_PWM_B,LOW);  
+    analogWrite(MOTOR1_PWM_A,i);    
+   } 
+} 
+void motor_stop()
+{
+   digitalWrite(MOTOR1_PWM_A,LOW);
+   analogWrite(MOTOR1_PWM_B,0); 
+}
+
+
+
+
